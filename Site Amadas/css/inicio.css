@@ -1,0 +1,513 @@
+/* 
+   RESET E BASE DO SITE
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+/* Logo */
+.logo-img {
+  height: 85px;
+  width: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.25));
+}
+
+/* 
+   NAVBAR - COM ANIMAÇÕES
+*/
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10vh;
+  min-height: 60px;
+  background: #0a0ab1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* --- ANIMAÇÃO DE ENTRADA (CASCATA) --- */
+.nav-list li {
+  letter-spacing: 1px;
+  opacity: 0; /* Começa invisível */
+  /* AQUI ESTAVA O ERRO: Tirei o espaço entre slideDown e Fade */
+  animation: slideDownFade 0.5s ease forwards; 
+}
+
+/* Atraso para cada item (efeito escadinha) */
+.nav-list li:nth-child(1) { animation-delay: 0.1s; }
+.nav-list li:nth-child(2) { animation-delay: 0.2s; }
+.nav-list li:nth-child(3) { animation-delay: 0.3s; }
+.nav-list li:nth-child(4) { animation-delay: 0.4s; }
+
+/* Definição da animação */
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-20px); /* Vem de cima */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- ESTILO DOS LINKS --- */
+.nav-list a {
+  position: relative;
+  padding: 10px 0;
+  color: #fff;
+  font-weight: 500;
+  border: none; 
+  background: transparent;
+}
+
+/* Linha animada embaixo */
+.nav-list a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 5px;
+  left: 50%;
+  background-color: #ff00ea;
+  transition: all 0.3s ease-in-out;
+  transform: translateX(-50%);
+}
+
+.nav-list a:hover {
+  opacity: 1;
+  color: #ffb6f9;
+}
+
+.nav-list a:hover::after {
+  width: 100%;
+}
+
+/* 
+   MENU MOBILE (HAMBURGUER)
+*/
+.mobile-menu {
+  display: none;
+  cursor: pointer;
+}
+
+.mobile-menu div {
+  width: 28px;
+  height: 2px;
+  background: #fff;
+  margin: 5px 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* 
+   MAIN
+*/
+main {
+  margin-top: 15vh;
+  min-height: calc(100vh - 10vh);
+  background: url("../img/bg.jpg") no-repeat center center;
+  background-size: cover;
+  padding-bottom: 40px;
+}
+
+
+/*
+   CAROUSEL
+*/
+.carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 36px auto;
+  padding: 0 16px;
+  z-index: 1;
+}
+
+.carousel__viewport {
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.carousel__track {
+  display: flex;
+  list-style: none;
+  transform: translateX(0);
+  transition: transform 0.6s cubic-bezier(.22,.9,.35,1);
+}
+
+.carousel__slide {
+  min-width: 100%;
+  position: relative;
+}
+
+.carousel__slide img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Botões do Carousel */
+.carousel__button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.45);
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 5;
+}
+
+.carousel__button--prev { left: 12px; }
+.carousel__button--next { right: 12px; }
+
+/* Navegação  */
+.carousel__nav {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.carousel__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel__dot[aria-selected="true"] {
+  background: #333;
+  border-color: #333;
+}
+
+/*
+   SEÇÃO SOBRE NÓS 
+*/
+.sobre-nos {
+  width: 100%;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden; 
+}
+
+.sobre-nos .container {
+  max-width: 900px;
+  padding: 40px;
+  
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  
+  text-align: center;
+  animation: fadeInUp 1.2s ease-out forwards;
+  opacity: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sobre-nos .container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 10, 177, 0.15);
+}
+
+.sobre-nos h2 {
+  color: #0a0ab1;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+}
+
+.sobre-nos h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #ff00ea;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.sobre-nos p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: 400;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 999px) {
+  .mobile-menu {
+    display: block;
+  }
+
+  .nav-list {
+    position: fixed;
+    top: 10vh;
+    right: 0;
+    width: 60vw;
+    max-width: 320px;
+    height: calc(100vh - 10vh);
+    background: #0a0ab1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in;
+    padding: 20px;
+    gap: 12px;
+    z-index: 200;
+  }
+
+  /* Quando o JavaScript adicionar a classe .active */
+  .nav-list.active {
+    transform: translateX(0);
+  }
+
+  .nav-list li {
+    text-align: center;
+    width: 100%;
+    /* No mobile, a gente reseta a animação para não bugar */
+    opacity: 1;
+    animation: none;
+  }
+  
+  /* Estilo dos links no mobile (sem o efeito underline para simplificar) */
+  .nav-list a::after {
+    display: none;
+  }
+
+  .carousel__slide img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sobre-nos .container {
+    padding: 25px;
+    width: 100%;
+  }
+  .sobre-nos h2 {
+    font-size: 1.8rem;
+  }
+  .sobre-nos p {
+    font-size: 1rem;
+    text-align: justify;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-list {
+    width: 75vw;
+  }
+  .logo-img {
+    height: 40px;
+  }
+}
+
+
+
+/*
+  MISSÃO | VISÃO | VALORES – TRÊS COLUNAS 
+*/
+
+.mvv {
+  width: 100%;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mvv .container {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  gap: 25px;
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 40px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+
+  animation: fadeInUp 1.2s ease-out forwards;
+  opacity: 0;
+}
+
+.mvv .box {
+  flex: 1;
+  text-align: center;
+  padding: 25px 15px;
+
+  /* Preparação para animação */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 15px;
+}
+
+/*  ANIMAÇÃO DE SOMBRA + LEVANTAR */
+.mvv .box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 10, 177, 0.18);
+}
+
+.mvv h2 {
+  color: #0a0ab1;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.mvv h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #ff00ea;
+  margin: 6px auto 12px;
+  border-radius: 2px;
+}
+
+.mvv p {
+  font-size: 1.05rem;
+  color: #333;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 900px) {
+  .mvv .container {
+    flex-direction: column;
+    gap: 40px;
+  }
+}
+
+/* Cards de Contato */
+.card {
+    background: #ffffff;
+    padding: 30px;
+    margin-bottom: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border-left: 6px solid #0a0ab1;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    h2 img {
+    width: 5em;          /* tamanho de emoji */
+    height: 5em;
+    object-fit: contain;
+    vertical-align: middle;   /* alinha com o texto */
+    margin-left: -10px;         /* espaço pequeno entre o texto e a imagem */
+}
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+.card h2 { margin-top: 0; color: #0a0ab1; font-size: 24px; }
+.card h3 { margin-top: 0; color: #ff00ea; font-size: 20px; }
+
+.card p { font-size: 17px; line-height: 1.6; margin-bottom: 20px; color: #555; }
+
+.contact-item { font-size: 18px; margin: 10px 0; }
+.contact-item strong { color: #333; }
+.contact-item a { color: #0a0ab1; text-decoration: none; font-weight: 600; }
+.contact-item a:hover { color: #ff00ea; text-decoration: underline; }
+.contact-item a img {
+    width: 2em;          /* tamanho de emoji */
+    height: 1em;
+    object-fit: contain;
+    vertical-align: middle;   /* alinha com o texto */
+    margin-left: 6px;         /* espaço pequeno entre o texto e a imagem */
+}
+
+
+#toTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 5px;
+    border: none;
+    background: #ff00ea;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: none; /* começa invisível */
+    align-items: center;
+    justify-content: center;
+    box-shadow: #ff00ea;
+    transition: opacity 0.3s;
+    z-index: 999;
+}
+
+#toTop.show {
+    display: flex;
+}
+

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Ícones Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="icon" type="image/x-icon" href="../img/favicon.png">
+
+    <title>Login - Ong Amadas</title>
+</head>
+<header>
+        <nav>
+            <a class="logo" href="../pages/index.html">
+                <img src="../img/amadaslogo.png" alt="Logo" class="logo-img" />
+            </a>
+
+            <div id="mobile-menu" class="mobile-menu">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+
+            <ul id="nav-list" class="nav-list">
+                <li><a href="../pages/index.html" class="nav-button">Voltar para Início</a></li>
+                <li><a href="../pages/como_ajudar.html" class="nav-button">Como ajudar?</a></li>
+                <li><a href="../pages/contato.html" class="nav-button">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+
+<body>
+    <!-- Container principal -->
+    <div class="container" id="container">
+
+        <!-- Formulário de Cadastro -->
+        <div class="form-container sign-up">
+            <form>
+                <h1>Criar Conta</h1>
+
+                <!-- Redes sociais (desativadas)
+                <div class="social-icons">
+                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+                -->
+
+                <span>ou use seu e-mail para se cadastrar</span>
+
+                <input type="text" placeholder="Nome">
+                <input type="email" placeholder="E-mail">
+                <input type="password" placeholder="Senha">
+
+                <button>Cadastrar</button>
+            </form>
+        </div>
+
+        <!-- Formulário de Login -->
+        <div class="form-container sign-in">
+            <form>
+                <h1>Entrar</h1>
+
+                <!-- Redes sociais (desativadas)
+                <div class="social-icons">
+                    <a href="#" class="icon"><i class="fa-brands fa-google-plus-g"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+                -->
+
+                <span>ou use seu e-mail e senha</span>
+
+                <input type="email" placeholder="E-mail">
+                <input type="password" placeholder="Senha">
+
+                <a href="#">Esqueceu sua senha?</a>
+
+                <button>Entrar</button>
+            </form>
+        </div>
+
+        <!-- Animação lateral -->
+        <div class="toggle-container">
+            <div class="toggle">
+
+                <!-- Painel esquerdo -->
+                <div class="toggle-panel toggle-left">
+                    <h1>Bem-vindo de volta!</h1>
+                    <p>Insira seus dados pessoais para usar todos os recursos do site da Amadas!</p>
+                    <button class="hidden" id="login">Entrar</button>
+                </div>
+
+                <!-- Painel direito -->
+                <div class="toggle-panel toggle-right">
+                    <h1>Olá, Amigo!</h1>
+                    <p>Cadastre-se com suas informações pessoais para usar todos os recursos do site da Amadas!</p>
+                    <button class="hidden" id="register">Cadastrar</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script -->
+    <script src="../js/login.js"></script>
+    <script src="../js/mobile-navbar.js"></script>
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+/* 
+   1. RESET E NAVBAR PADRÃO 
+*/
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+a { color: #fff; text-decoration: none; transition: 0.3s; }
+a:hover { opacity: 0.7; }
+
+/* LOGO E NAVBAR */
+.logo-img { height: 85px; width: auto; display: block; transition: transform 0.3s ease; }
+.logo-img:hover { transform: scale(1.12); filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.25)); }
+
+nav { position: fixed; top: 0; left: 0; width: 100%; height: 10vh; min-height: 60px; background: #0a0ab1; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+
+.nav-list { list-style: none; display: flex; gap: 30px; align-items: center; margin-left: auto; }
+.nav-list li { letter-spacing: 1px; opacity: 0; animation: slideDownFade 0.5s ease forwards; }
+.nav-list li:nth-child(1) { animation-delay: 0.1s; } 
+.nav-list li:nth-child(2) { animation-delay: 0.2s; } 
+.nav-list li:nth-child(3) { animation-delay: 0.3s; } 
+.nav-list li:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideDownFade { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+.nav-list a { position: relative; padding: 10px 0; color: #fff; font-weight: 500; }
+.nav-list a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 5px; left: 50%; background-color: #ff00ea; transition: all 0.3s ease-in-out; transform: translateX(-50%); }
+.nav-list a:hover { opacity: 1; color: #ffb6f9; } 
+.nav-list a:hover::after { width: 100%; }
+
+.mobile-menu { display: none; cursor: pointer; }
+.mobile-menu div { width: 28px; height: 2px; background: #fff; margin: 5px 0; transition: 0.3s; }
+
+/* 
+   2. BANNER / FOTO DE DESTAQUE
+*/
+.frame-parallax {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 0 0 25px 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    margin-top: 10vh;
+}
+
+.inner-img {
+    width: 100%;
+    height: 120%;               /* ajusta suavidade do parallax */
+    object-fit: cover;
+    object-position: center;
+    transform: translateY(0);
+    transition: transform 0.1s linear;
+    display: block;
+}
+
+
+/*
+    3. CONTEÚDO DA PÁGINA
+*/
+body { background: #f4f4f6; color: #333; }
+
+.container { max-width: 900px; margin: 40px auto; padding: 20px; animation: fadeInUp 1s ease; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+h1 { text-align: center; color: #0a0ab1; margin-bottom: 40px; font-size: 2.5rem; text-transform: uppercase; }
+
+/* Cards de Contato */
+.card {
+    background: #ffffff;
+    padding: 30px;
+    margin-bottom: 40px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    border-left: 6px solid #0a0ab1;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+.card h2 { margin-top: 0; color: #0a0ab1; font-size: 24px; }
+.card p { font-size: 17px; line-height: 1.6; margin-bottom: 20px; color: #555; }
+
+.contact-item { font-size: 18px; margin: 10px 0; }
+.contact-item strong { color: #333; }
+.contact-item a { color: #0a0ab1; text-decoration: none; font-weight: 600; }
+.contact-item a:hover { color: #ff00ea; text-decoration: underline; }
+
+/* Mapa */
+.map-box {
+    width: 100%;
+    max-width: 900px;
+    height: 350px;
+    margin: 0 auto 60px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    border: 4px solid #fff;
+}
+
+/* 
+   4. RESPONSIVIDADE
+*/
+@media (max-width: 999px) {
+    .mobile-menu { display: block; }
+    .nav-list { position: fixed; top: 10vh; right: 0; width: 60vw; max-width: 320px; height: calc(100vh - 10vh); background: #0a0ab1; flex-direction: column; align-items: center; justify-content: space-around; transform: translateX(100%); transition: 0.3s ease-in; padding: 20px; z-index: 200; }
+    .nav-list.active { transform: translateX(0); }
+    .nav-list li { opacity: 1; animation: none; }
+    .nav-list a::after { display: none; }
+}
+
+@media (max-width: 600px) {
+    .card { padding: 20px; }
+    /* Ajuste da altura da foto no celular */
+    .frame-parallax { height: 220px; } 
+}
+.back-button {
+    position: fixed;
+    top: 100px;
+    left: 20px;
+    padding: 10px 18px;
+    background: #ffffff;
+    border: 2px solid #000;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    z-index: 99999;
+    transition: 0.2s ease;
+    white-space: nowrap;   /*  Não quebra em telas pequenas */
+}
+
+.back-button:hover {
+    transform: scale(1.05);
+    background: #f1f1f1;
+}
+#toTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 5px;
+    border: none;
+    background: #ff00ea;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: none; /* começa invisível */
+    align-items: center;
+    justify-content: center;
+    box-shadow: #ff00ea;
+    transition: opacity 0.3s;
+    z-index: 999;
+}
+
+#toTop.show {
+    display: flex;
+}
+
+
